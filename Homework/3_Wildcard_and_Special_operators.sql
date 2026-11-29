@@ -1,6 +1,23 @@
 use sql_batch
 go
 
+create table testtable (
+	col1 varchar(100)
+	)
+
+insert into testtable (col1)
+VALUES
+('A001/DJ-402\44\_/100/2015'),
+('A001\_\DJ-402\44\_/100/2015'),
+('A001_DJ-402-2014-2015'),
+('A002_DJ-401-2014-2015'),
+('A001/DJ_401'),
+('A001/DJ_402\44'),
+('A001/DJ_402\44\2015'),
+('A001/DJ-402%45\2015/200'),
+('A001/DJ_402\45\2015%100'),
+('A001/DJ_402%45\2015/300'),
+('A001/DJ-402\44');
 
 --1
 select * from salesman
@@ -42,3 +59,26 @@ where cust_name like 'B%'
 --10
 select * from customer
 where cust_name like '%n'
+
+--11
+select * from salesman 
+where name like 'N__l%'
+
+--12 ????
+select * from testtable
+
+SELECT col1
+FROM testtable
+WHERE col1 LIKE '%\_%' ESCAPE '\';
+
+--20
+select * from customer
+where grade is null
+
+--21
+select * from customer
+where grade is not null
+
+--22
+select * from emp_details
+where emp_lname like 'D%'
